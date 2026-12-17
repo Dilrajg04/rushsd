@@ -8,6 +8,14 @@ xcuserdata/
 ## Obj-C/Swift specific
 *.hmap
 
+# RushSD
+.env
+mts_gtfs.zip
+__pycache__/
+node_modules/
+.wrangler/
+.DS_Store
+
 ## App packaging
 *.ipa
 *.dSYM.zip
