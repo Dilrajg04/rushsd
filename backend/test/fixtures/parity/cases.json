@@ -1,0 +1,775 @@
+{
+ "activeServices": [
+  {
+   "date": "20261216",
+   "expected": [
+    "WKDY"
+   ]
+  },
+  {
+   "date": "20261219",
+   "expected": [
+    "WKND"
+   ]
+  },
+  {
+   "date": "20261220",
+   "expected": [
+    "WKND"
+   ]
+  },
+  {
+   "date": "20261225",
+   "expected": [
+    "WKND"
+   ]
+  },
+  {
+   "date": "20250601",
+   "expected": []
+  }
+ ],
+ "alerts": {
+  "expected": [
+   {
+    "description": "Blue Line delays details",
+    "end": null,
+    "header": "Blue Line delays",
+    "id": "a1",
+    "start": null
+   },
+   {
+    "description": "Central elevator out details",
+    "end": null,
+    "header": "Central elevator out",
+    "id": "a4",
+    "start": 1797436140
+   },
+   {
+    "description": "Retrasos details",
+    "end": null,
+    "header": "Retrasos",
+    "id": "a6",
+    "start": null
+   }
+  ],
+  "feed": "feeds/alerts.pb",
+  "now": 1797436200
+ },
+ "arrivals": [
+  {
+   "expected": [
+    {
+     "arrivalTime": 1797437100,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK1"
+    },
+    {
+     "arrivalTime": 1797437400,
+     "direction": 1,
+     "headsign": "UTC",
+     "source": "schedule",
+     "tripId": "T_WK3"
+    },
+    {
+     "arrivalTime": 1797438300,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK2"
+    }
+   ],
+   "feed": null,
+   "horizon": null,
+   "name": "schedule_only",
+   "now": 1797436200,
+   "stopId": "75071"
+  },
+  {
+   "expected": [
+    {
+     "arrivalTime": 1797437400,
+     "direction": 1,
+     "headsign": "UTC",
+     "source": "schedule",
+     "tripId": "T_WK3"
+    },
+    {
+     "arrivalTime": 1797438300,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK2"
+    }
+   ],
+   "feed": null,
+   "horizon": null,
+   "name": "schedule_past_excluded",
+   "now": 1797437160,
+   "stopId": "75071"
+  },
+  {
+   "expected": [
+    {
+     "arrivalTime": 1797495300,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_LATE"
+    }
+   ],
+   "feed": null,
+   "horizon": null,
+   "name": "schedule_after_midnight",
+   "now": 1797494700,
+   "stopId": "75071"
+  },
+  {
+   "expected": [
+    {
+     "arrivalTime": 1797668100,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_LATE"
+    }
+   ],
+   "feed": null,
+   "horizon": null,
+   "name": "schedule_saturday_after_midnight",
+   "now": 1797667500,
+   "stopId": "75071"
+  },
+  {
+   "expected": [],
+   "feed": null,
+   "horizon": null,
+   "name": "schedule_christmas_night",
+   "now": 1798272300,
+   "stopId": "75071"
+  },
+  {
+   "expected": [
+    {
+     "arrivalTime": 1797699600,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WE1"
+    }
+   ],
+   "feed": null,
+   "horizon": null,
+   "name": "schedule_weekend",
+   "now": 1797697800,
+   "stopId": "75071"
+  },
+  {
+   "expected": [
+    {
+     "arrivalTime": 1798218000,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WE1"
+    }
+   ],
+   "feed": null,
+   "horizon": null,
+   "name": "schedule_holiday_uses_weekend",
+   "now": 1798216200,
+   "stopId": "75071"
+  },
+  {
+   "expected": [
+    {
+     "arrivalTime": 1797437100,
+     "direction": 1,
+     "headsign": "UTC",
+     "source": "schedule",
+     "tripId": "T_WK3"
+    },
+    {
+     "arrivalTime": 1797437400,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK1"
+    }
+   ],
+   "feed": null,
+   "horizon": null,
+   "name": "schedule_nobel",
+   "now": 1797436200,
+   "stopId": "75072"
+  },
+  {
+   "expected": [
+    {
+     "arrivalTime": 1797436800,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK1"
+    },
+    {
+     "arrivalTime": 1797438000,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK2"
+    }
+   ],
+   "feed": null,
+   "horizon": null,
+   "name": "schedule_utc_terminal_hidden",
+   "now": 1797436200,
+   "stopId": "75070"
+  },
+  {
+   "expected": [
+    {
+     "arrivalTime": 1793635500,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK1"
+    },
+    {
+     "arrivalTime": 1793635800,
+     "direction": 1,
+     "headsign": "UTC",
+     "source": "schedule",
+     "tripId": "T_WK3"
+    },
+    {
+     "arrivalTime": 1793636700,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK2"
+    }
+   ],
+   "feed": null,
+   "horizon": null,
+   "name": "schedule_dst_fall_back",
+   "now": 1793634600,
+   "stopId": "75071"
+  },
+  {
+   "expected": [
+    {
+     "arrivalTime": 1805123100,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK1"
+    },
+    {
+     "arrivalTime": 1805123400,
+     "direction": 1,
+     "headsign": "UTC",
+     "source": "schedule",
+     "tripId": "T_WK3"
+    },
+    {
+     "arrivalTime": 1805124300,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK2"
+    }
+   ],
+   "feed": null,
+   "horizon": null,
+   "name": "schedule_dst_spring_forward",
+   "now": 1805122200,
+   "stopId": "75071"
+  },
+  {
+   "expected": [
+    {
+     "arrivalTime": 1797437220,
+     "delaySeconds": 120,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "live",
+     "tripId": "T_WK1"
+    },
+    {
+     "arrivalTime": 1797437400,
+     "direction": 1,
+     "headsign": "UTC",
+     "source": "schedule",
+     "tripId": "T_WK3"
+    },
+    {
+     "arrivalTime": 1797438300,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK2"
+    }
+   ],
+   "feed": "feeds/live_absolute_time.pb",
+   "horizon": null,
+   "name": "live_absolute_time",
+   "now": 1797436200,
+   "stopId": "75071"
+  },
+  {
+   "expected": [
+    {
+     "arrivalTime": 1797437100,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK1"
+    },
+    {
+     "arrivalTime": 1797437580,
+     "delaySeconds": 180,
+     "direction": 1,
+     "headsign": "UTC",
+     "source": "live",
+     "tripId": "T_WK3"
+    },
+    {
+     "arrivalTime": 1797438300,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK2"
+    }
+   ],
+   "feed": "feeds/live_delay_only.pb",
+   "horizon": null,
+   "name": "live_delay_only",
+   "now": 1797436200,
+   "stopId": "75071"
+  },
+  {
+   "expected": [
+    {
+     "arrivalTime": 1797437100,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK1"
+    },
+    {
+     "arrivalTime": 1797437400,
+     "direction": 1,
+     "headsign": "UTC",
+     "source": "schedule",
+     "tripId": "T_WK3"
+    },
+    {
+     "arrivalTime": 1797438420,
+     "delaySeconds": 120,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "live",
+     "tripId": "T_WK2"
+    }
+   ],
+   "feed": "feeds/live_delay_propagates.pb",
+   "horizon": null,
+   "name": "live_delay_propagates",
+   "now": 1797436200,
+   "stopId": "75071"
+  },
+  {
+   "expected": [
+    {
+     "arrivalTime": 1797437100,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK1"
+    },
+    {
+     "arrivalTime": 1797437400,
+     "direction": 1,
+     "headsign": "UTC",
+     "source": "schedule",
+     "tripId": "T_WK3"
+    },
+    {
+     "arrivalTime": 1797438300,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK2"
+    }
+   ],
+   "feed": "feeds/live_no_backward_propagation.pb",
+   "horizon": null,
+   "name": "live_no_backward_propagation",
+   "now": 1797436200,
+   "stopId": "75071"
+  },
+  {
+   "expected": [
+    {
+     "arrivalTime": 1797437160,
+     "delaySeconds": 60,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "live",
+     "tripId": "T_WK1"
+    },
+    {
+     "arrivalTime": 1797437400,
+     "direction": 1,
+     "headsign": "UTC",
+     "source": "schedule",
+     "tripId": "T_WK3"
+    },
+    {
+     "arrivalTime": 1797438300,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK2"
+    }
+   ],
+   "feed": "feeds/live_trip_level_delay.pb",
+   "horizon": null,
+   "name": "live_trip_level_delay",
+   "now": 1797436200,
+   "stopId": "75071"
+  },
+  {
+   "expected": [
+    {
+     "arrivalTime": 1797437010,
+     "delaySeconds": -90,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "live",
+     "tripId": "T_WK1"
+    },
+    {
+     "arrivalTime": 1797437400,
+     "direction": 1,
+     "headsign": "UTC",
+     "source": "schedule",
+     "tripId": "T_WK3"
+    },
+    {
+     "arrivalTime": 1797438300,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK2"
+    }
+   ],
+   "feed": "feeds/live_early_negative_delay.pb",
+   "horizon": null,
+   "name": "live_early_negative_delay",
+   "now": 1797436200,
+   "stopId": "75071"
+  },
+  {
+   "expected": [
+    {
+     "arrivalTime": 1797438300,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK2"
+    }
+   ],
+   "feed": "feeds/live_canceled_and_skipped.pb",
+   "horizon": null,
+   "name": "live_canceled_and_skipped",
+   "now": 1797436200,
+   "stopId": "75071"
+  },
+  {
+   "expected": [
+    {
+     "arrivalTime": 1797437100,
+     "delaySeconds": 0,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "live",
+     "tripId": "T_WK1"
+    },
+    {
+     "arrivalTime": 1797437400,
+     "direction": 1,
+     "headsign": "UTC",
+     "source": "schedule",
+     "tripId": "T_WK3"
+    },
+    {
+     "arrivalTime": 1797438300,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK2"
+    }
+   ],
+   "feed": "feeds/live_mixed_with_schedule.pb",
+   "horizon": null,
+   "name": "live_mixed_with_schedule",
+   "now": 1797436200,
+   "stopId": "75071"
+  },
+  {
+   "expected": [
+    {
+     "arrivalTime": 1797437100,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK1"
+    },
+    {
+     "arrivalTime": 1797437400,
+     "direction": 1,
+     "headsign": "UTC",
+     "source": "schedule",
+     "tripId": "T_WK3"
+    },
+    {
+     "arrivalTime": 1797438300,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK2"
+    }
+   ],
+   "feed": "feeds/live_start_date_mismatch.pb",
+   "horizon": null,
+   "name": "live_start_date_mismatch",
+   "now": 1797436200,
+   "stopId": "75071"
+  },
+  {
+   "expected": [
+    {
+     "arrivalTime": 1797437160,
+     "delaySeconds": 60,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "live",
+     "tripId": "T_WK1"
+    },
+    {
+     "arrivalTime": 1797437400,
+     "direction": 1,
+     "headsign": "UTC",
+     "source": "schedule",
+     "tripId": "T_WK3"
+    },
+    {
+     "arrivalTime": 1797438300,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK2"
+    }
+   ],
+   "feed": "feeds/live_start_date_match.pb",
+   "horizon": null,
+   "name": "live_start_date_match",
+   "now": 1797436200,
+   "stopId": "75071"
+  },
+  {
+   "expected": [
+    {
+     "arrivalTime": 1797437400,
+     "delaySeconds": 300,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "live",
+     "tripId": "T_WK1"
+    },
+    {
+     "arrivalTime": 1797437400,
+     "direction": 1,
+     "headsign": "UTC",
+     "source": "schedule",
+     "tripId": "T_WK3"
+    },
+    {
+     "arrivalTime": 1797438300,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK2"
+    }
+   ],
+   "feed": "feeds/live_late_trip_from_past.pb",
+   "horizon": null,
+   "name": "live_late_trip_from_past",
+   "now": 1797437220,
+   "stopId": "75071"
+  },
+  {
+   "expected": [
+    {
+     "arrivalTime": 1797437100,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK1"
+    },
+    {
+     "arrivalTime": 1797437400,
+     "direction": 1,
+     "headsign": "UTC",
+     "source": "schedule",
+     "tripId": "T_WK3"
+    },
+    {
+     "arrivalTime": 1797438300,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK2"
+    }
+   ],
+   "feed": "feeds/live_non_blue_ignored.pb",
+   "horizon": null,
+   "name": "live_non_blue_ignored",
+   "now": 1797436200,
+   "stopId": "75071"
+  },
+  {
+   "expected": [
+    {
+     "arrivalTime": 1797436800,
+     "direction": 0,
+     "headsign": "Blue Line",
+     "source": "live",
+     "tripId": "EXTRA1"
+    },
+    {
+     "arrivalTime": 1797437100,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK1"
+    },
+    {
+     "arrivalTime": 1797437400,
+     "direction": 1,
+     "headsign": "UTC",
+     "source": "schedule",
+     "tripId": "T_WK3"
+    },
+    {
+     "arrivalTime": 1797438300,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK2"
+    }
+   ],
+   "feed": "feeds/live_added_trip.pb",
+   "horizon": null,
+   "name": "live_added_trip",
+   "now": 1797436200,
+   "stopId": "75071"
+  },
+  {
+   "expected": [
+    {
+     "arrivalTime": 1797437100,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "schedule",
+     "tripId": "T_WK1"
+    },
+    {
+     "arrivalTime": 1797437400,
+     "direction": 1,
+     "headsign": "UTC",
+     "source": "schedule",
+     "tripId": "T_WK3"
+    }
+   ],
+   "feed": "feeds/live_short_horizon.pb",
+   "horizon": 1200,
+   "name": "live_short_horizon",
+   "now": 1797436200,
+   "stopId": "75071"
+  },
+  {
+   "expected": [
+    {
+     "arrivalTime": 1797495540,
+     "delaySeconds": 240,
+     "direction": 0,
+     "headsign": "San Ysidro",
+     "source": "live",
+     "tripId": "T_LATE"
+    }
+   ],
+   "feed": "feeds/live_after_midnight_delay.pb",
+   "horizon": null,
+   "name": "live_after_midnight_delay",
+   "now": 1797494700,
+   "stopId": "75071"
+  }
+ ],
+ "localDate": [
+  {
+   "epoch": 1797436200,
+   "expected": "20261216"
+  },
+  {
+   "epoch": 1797494340,
+   "expected": "20261216"
+  },
+  {
+   "epoch": 1797494400,
+   "expected": "20261217"
+  },
+  {
+   "epoch": 1793521800,
+   "expected": "20261101"
+  },
+  {
+   "epoch": 1805018400,
+   "expected": "20270314"
+  }
+ ],
+ "serviceDayStart": [
+  {
+   "date": "20261216",
+   "expected": 1797408000
+  },
+  {
+   "date": "20261101",
+   "expected": 1793520000
+  },
+  {
+   "date": "20261102",
+   "expected": 1793606400
+  },
+  {
+   "date": "20270314",
+   "expected": 1805007600
+  },
+  {
+   "date": "20270315",
+   "expected": 1805094000
+  },
+  {
+   "date": "20260630",
+   "expected": 1782802800
+  },
+  {
+   "date": "20261231",
+   "expected": 1798704000
+  }
+ ]
+}
