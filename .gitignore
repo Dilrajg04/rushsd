@@ -68,3 +68,14 @@ fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
+# Paste these at the bottom of your existing .gitignore (keep what is already there)
+
+# RushSD
+.env
+scripts/data/
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+.wrangler/
+.DS_Store
