@@ -1,0 +1,165 @@
+{
+ "calendar": {
+  "WKDY": {
+   "days": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "end": "20271231",
+   "start": "20260101"
+  },
+  "WKND": {
+   "days": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "end": "20271231",
+   "start": "20260101"
+  }
+ },
+ "calendarDates": {
+  "WKDY": {
+   "added": [],
+   "removed": [
+    "20261225"
+   ]
+  },
+  "WKND": {
+   "added": [
+    "20261225"
+   ],
+   "removed": []
+  }
+ },
+ "generatedAt": "2026-12-15T08:00:00Z",
+ "routeIds": [
+  "510"
+ ],
+ "schedule": {
+  "75070": [
+   [
+    "T_WK1",
+    28800,
+    1
+   ],
+   [
+    "T_WK2",
+    30000,
+    1
+   ],
+   [
+    "T_LATE",
+    87000,
+    1
+   ]
+  ],
+  "75071": [
+   [
+    "T_WK1",
+    29100,
+    2
+   ],
+   [
+    "T_WK3",
+    29400,
+    3
+   ],
+   [
+    "T_WK2",
+    30300,
+    2
+   ],
+   [
+    "T_WE1",
+    32400,
+    1
+   ],
+   [
+    "T_LATE",
+    87300,
+    2
+   ]
+  ],
+  "75072": [
+   [
+    "T_WK3",
+    29100,
+    2
+   ],
+   [
+    "T_WK1",
+    29400,
+    3
+   ]
+  ]
+ },
+ "stops": [
+  {
+   "headsigns": [
+    "San Ysidro",
+    "UTC"
+   ],
+   "id": "75072",
+   "lat": 32.867,
+   "lon": -117.224,
+   "name": "Nobel Dr Station"
+  },
+  {
+   "headsigns": [
+    "San Ysidro",
+    "UTC"
+   ],
+   "id": "75071",
+   "lat": 32.8795,
+   "lon": -117.2343,
+   "name": "UC San Diego Central Campus Station"
+  },
+  {
+   "headsigns": [
+    "San Ysidro"
+   ],
+   "id": "75070",
+   "lat": 32.871,
+   "lon": -117.211,
+   "name": "UTC Transit Center"
+  }
+ ],
+ "trips": {
+  "T_LATE": {
+   "direction": 0,
+   "headsign": "San Ysidro",
+   "service": "WKDY"
+  },
+  "T_WE1": {
+   "direction": 0,
+   "headsign": "San Ysidro",
+   "service": "WKND"
+  },
+  "T_WK1": {
+   "direction": 0,
+   "headsign": "San Ysidro",
+   "service": "WKDY"
+  },
+  "T_WK2": {
+   "direction": 0,
+   "headsign": "San Ysidro",
+   "service": "WKDY"
+  },
+  "T_WK3": {
+   "direction": 1,
+   "headsign": "UTC",
+   "service": "WKDY"
+  }
+ },
+ "version": 1
+}

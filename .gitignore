@@ -14,6 +14,8 @@ mts_gtfs.zip
 __pycache__/
 node_modules/
 .wrangler/
+.dev.vars
+backend/dist/
 .DS_Store
 
 ## App packaging

@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rushsd-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true }
+  // Secrets (never in this file): npx wrangler secret put MTS_API_KEY / MTS_ALERTS_KEY
+  // Local dev secrets go in .dev.vars (gitignored).
+}

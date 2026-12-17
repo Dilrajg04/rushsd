@@ -2,7 +2,7 @@
 
 **Tagline:** Never miss the trolley.
 **Owner:** Dilraj Singh
-**Status:** M1 (data layer)
+**Status:** M2 (backend)
 
 ## Problem
 UCSD students checking when the next Blue Line trolley arrives have to open a transit app, search for their stop and wait for it to load. At a run to the platform, every few seconds count.

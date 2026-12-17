@@ -1,0 +1,59 @@
+// Cached access to an upstream protobuf feed. All I/O is injected, so this is
+// testable offline with fakes and wired to fetch + the Cache API in index.ts.
+//
+// Order: in-memory copy (< ttl) -> shared byte cache (< ttl) -> network.
+// On any failure, reuse the last good copy up to `staleS` old, else return null.
+
+import { decodeFeed } from "./feed";
+import type { RtFeed } from "./types";
+
+export interface ByteCache {
+  get(key: string): Promise<Uint8Array | null>;
+  put(key: string, bytes: Uint8Array, ttlS: number): Promise<void>;
+}
+
+export interface FeedSourceOptions {
+  cacheKey: string;
+  /** Fetch raw bytes. Should throw on HTTP errors and time out on its own. */
+  load: () => Promise<Uint8Array>;
+  cache: ByteCache | null;
+  clock: () => number; // epoch seconds
+  ttlS: number;
+  staleS: number;
+  onError?: (err: unknown) => void;
+}
+
+export interface FeedSource {
+  get(): Promise<RtFeed | null>;
+}
+
+export function createFeedSource(opts: FeedSourceOptions): FeedSource {
+  let memo: { feed: RtFeed; at: number } | null = null;
+  let inflight: Promise<RtFeed | null> | null = null;
+
+  async function refresh(): Promise<RtFeed | null> {
+    const now = opts.clock();
+    try {
+      let bytes = opts.cache ? await opts.cache.get(opts.cacheKey) : null;
+      const fromCache = bytes !== null;
+      if (!bytes) bytes = await opts.load();
+      const feed = decodeFeed(bytes); // validate before caching
+      if (!fromCache && opts.cache) await opts.cache.put(opts.cacheKey, bytes, opts.ttlS);
+      memo = { feed, at: now };
+      return feed;
+    } catch (err) {
+      opts.onError?.(err);
+      if (memo && now - memo.at <= opts.staleS) return memo.feed;
+      return null;
+    }
+  }
+
+  return {
+    async get() {
+      if (memo && opts.clock() - memo.at < opts.ttlS) return memo.feed;
+      // Collapse concurrent refreshes in one isolate into a single upstream call.
+      inflight ??= refresh().finally(() => (inflight = null));
+      return inflight;
+    },
+  };
+}

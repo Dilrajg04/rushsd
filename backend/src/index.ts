@@ -1,0 +1,93 @@
+// Cloudflare Worker entry. The only module with globals and network I/O:
+// it wires env secrets, fetch and the Cache API into the pure API layer.
+
+import staticJson from "../data/ucsd_blue_line.json";
+import { handleRequest, type AppDeps } from "./api";
+import { createFeedSource, type ByteCache } from "./feedSource";
+import { DEFAULT_STATION_ID, UCSD_STATIONS, resolveStations } from "./stations";
+import type { StaticData } from "./types";
+
+export interface Env {
+  MTS_API_KEY?: string; // Worker secret: `npx wrangler secret put MTS_API_KEY`
+  MTS_ALERTS_KEY?: string; // Worker secret: `npx wrangler secret put MTS_ALERTS_KEY`
+}
+
+const TRIP_UPDATES_URL = "https://realtime.sdmts.com/api/api/gtfs_realtime/trip-updates-for-agency/MTS.pb";
+// Published by MTS on its Real Time Data page (http, as listed there).
+const ALERTS_URL = "http://app.mecatran.com/utw/ws/gtfsfeed/alerts/sdmts";
+const FETCH_TIMEOUT_MS = 5000;
+
+const clock = () => Math.floor(Date.now() / 1000);
+
+const edgeCache: ByteCache = {
+  async get(key) {
+    const res = await caches.default.match(key);
+    return res ? new Uint8Array(await res.arrayBuffer()) : null;
+  },
+  async put(key, bytes, ttlS) {
+    await caches.default.put(key, new Response(bytes, { headers: { "cache-control": `max-age=${ttlS}` } }));
+  },
+};
+
+async function loadBytes(url: string, params: Record<string, string>): Promise<Uint8Array> {
+  const u = new URL(url);
+  for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
+  const res = await fetch(u.toString(), { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+  if (!res.ok) throw new Error(`upstream HTTP ${res.status}`); // never log the URL: it holds the key
+  return new Uint8Array(await res.arrayBuffer());
+}
+
+// Built once per isolate so the in-memory feed copy survives between requests.
+let deps: AppDeps | null = null;
+
+function getDeps(env: Env): AppDeps {
+  if (deps) return deps;
+  const data = staticJson as unknown as StaticData;
+  const stations = resolveStations(UCSD_STATIONS, data);
+  const warn = (what: string) => (err: unknown) =>
+    console.warn(`${what} unavailable: ${err instanceof Error ? err.message : String(err)}`);
+
+  deps = {
+    data,
+    stations,
+    defaultStationId: stations.some((s) => s.id === DEFAULT_STATION_ID) ? DEFAULT_STATION_ID : (stations[0]?.id ?? ""),
+    clock,
+    tripUpdates: env.MTS_API_KEY
+      ? createFeedSource({
+          cacheKey: "https://cache.rushsd.internal/mts/trip-updates",
+          load: () => loadBytes(TRIP_UPDATES_URL, { key: env.MTS_API_KEY as string }),
+          cache: edgeCache,
+          clock,
+          ttlS: 30,
+          staleS: 120,
+          onError: warn("trip updates"),
+        })
+      : null,
+    alerts: env.MTS_ALERTS_KEY
+      ? createFeedSource({
+          cacheKey: "https://cache.rushsd.internal/mts/alerts",
+          load: () => loadBytes(ALERTS_URL, { apiKey: env.MTS_ALERTS_KEY as string }),
+          cache: edgeCache,
+          clock,
+          ttlS: 60,
+          staleS: 600,
+          onError: warn("alerts"),
+        })
+      : null,
+  };
+  return deps;
+}
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    try {
+      return await handleRequest(request, getDeps(env));
+    } catch (err) {
+      console.error("unhandled", err);
+      return new Response(JSON.stringify({ error: "unavailable" }), {
+        status: 503,
+        headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+      });
+    }
+  },
+} satisfies ExportedHandler<Env>;
