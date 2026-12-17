@@ -2,7 +2,7 @@
 
 **Tagline:** Never miss the trolley.
 **Owner:** Dilraj Singh
-**Status:** M2 (backend)
+**Status:** M2 done (backend live at `https://rushsd-api.rushsd.workers.dev`); M3 next (RushSDKit)
 
 ## Problem
 UCSD students checking when the next Blue Line trolley arrives have to open a transit app, search for their stop and wait for it to load. At a run to the platform, every few seconds count.
@@ -15,15 +15,48 @@ Show the next Blue Line arrival at the user's UCSD stop on the Home Screen and L
 - **Secondary:** UCSD staff and UTC-area riders
 
 ## User stories (MVP)
-1. As a rider, I pick my stop and direction once, and the widget remembers it.
-2. As a rider, I glance at my Home Screen and see a live countdown to the next trolley.
-3. As a rider, I can see the next 2 to 3 arrivals, not only the first.
+1. As a rider, I pick my station once (default **UCSD Central Campus**), and the widget remembers it.
+2. As a rider, I glance at my Home Screen and see **two live countdowns side by side**, one per direction (northbound toward Executive Dr / UTC, southbound toward Nobel Dr), each with its label.
+3. As a rider, I can tell at a glance whether I need to **leave now** for either direction.
 4. As a rider, I can tell whether a time is **live** or **scheduled**.
-5. As a rider, I see a clear banner when the Blue Line has a service alert.
+5. As a rider, I see a clear banner when the Blue Line has a service alert (medium and large widgets, app).
+6. As a rider, I can choose to see a **countdown** ("4 min") or the **arrival time** ("12:48").
+
+## Display rules
+- **The countdown is to the trolley reaching the station**, identical for every rider. It never depends on the rider's location.
+- **Display mode:** countdown or clock time, the rider's choice in the app. Default: countdown.
+- **Direction labels:** default "UTC" (up arrow) and "Nobel" (down arrow); editable in the app. Every southbound trolley stops at Nobel Dr, so the default is always correct. Each arrival's headsign (12th & Imperial or San Ysidro) is shown where space allows.
+- **Live vs scheduled:** filled dot = live estimate, hollow dot = schedule.
+
+## "Go now" cue (walk time)
+- Each direction row has three states, based on minutes until the trolley arrives (`t`) and the rider's walk time (`w`):
+  - **Plain:** `t > w + 2`
+  - **Go now:** `ceil(w / 2) <= t <= w + 2` (row inverts: white on a black pill)
+  - **Too late:** `t < ceil(w / 2)` (can't make it even running): the row skips to the next trolley in that direction
+- The 2 min buffer and the "half the walk" cutoff are tunables, revisited after field testing.
+- **Walk time source:**
+  - **Location off (default):** a walk time the rider sets once in the app. Default 5 min.
+  - **Location on (opt-in, "While Using" + widget location):** walk time is estimated from the rider's position to the station platform, so the cue is right anywhere on campus. Widgets get location only every few minutes, so the estimate is periodic, not live.
+- Location is never sent to the backend; the estimate is computed on device.
+
+## Widgets
+Black and white only (light and dark mode), SF Pro, SF Symbols. No animation beyond what WidgetKit supports (`Text(date, style: .timer)`, `.contentTransition(.numericText())`, timeline transitions).
+
+| Widget | Content |
+|---|---|
+| **Small** (Home) | Station name (tiny); two rows: arrow + label + large countdown; go-now pill; live dot. No sentence. |
+| **Medium** (Home) | Two columns, one per direction: "Rush to the trolley in" + large countdown, next 1 to 2 times below, headsign. |
+| **Large** (Home) | Two columns with 3 to 4 arrivals each, alerts banner, reserved space at top for the trolley graphic. |
+| **Lock Screen rectangular** | Two compact rows: arrow + label + countdown. |
+
+## App (nice-to-haves for MVP polish)
+- Station picker organized by direction; Central Campus default
+- Satisfying haptics throughout (widgets cannot vibrate; haptics live in the app)
+- Apple HIG look and feel, black and white, space reserved for the trolley graphic
 
 ## Later (post-MVP)
 - Live Activity / Dynamic Island "Track this trolley"
-- "Leave now" notification based on walking time to the stop
+- "Leave now" push notification (uses the same go-now rule)
 - Vehicle position on a mini map
 - Apple Watch complication
 
@@ -39,3 +72,4 @@ Show the next Blue Line arrival at the user's UCSD stop on the Home Screen and L
 - MTS data is subject to the MTS Developer License Agreement; MTS may rate-limit or change feeds.
 - No MTS logos or branding; the app must not appear official.
 - iOS limits widget refreshes, so "live" feel comes from timer text, not constant reloads.
+- The widget timeline must precompute go-now and too-late transitions as entries, since the widget cannot run code between refreshes.
