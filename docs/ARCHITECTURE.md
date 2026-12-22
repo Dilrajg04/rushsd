@@ -62,7 +62,7 @@ A widget cannot run code between refreshes, so `WidgetPlan.make` (RushSDKit) pre
 - The app target is views plus two platform adapters: `LocationProvider` (CoreLocation, opt-in, when-in-use) and haptics (`sensoryFeedback`).
 - Refresh: every 30 s while the app is in the foreground, plus pull to refresh. The last good response is cached and shown immediately on launch, marked stale after 2 min.
 - The home screen re-renders every second (`TimelineView`) so go-now and too-late transitions happen on time; countdowns use `Text(date, style: .timer)`.
-- No App Group yet: free Apple accounts can't use them. Widgets (M5) use their own configuration (App Intents), and move to an App Group once there's a paid developer account.
+- Settings live in the App Group `group.com.dilrajgrewal.rushsd` (`SharedSettings`; free Apple accounts support it), so widgets read the same `RiderSettings`. The widget's own configuration only overrides the station.
 
 ## Repo layout
 ```

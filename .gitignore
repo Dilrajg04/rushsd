@@ -86,4 +86,5 @@ node_modules/
 ios/RushSD/RushSD.xcodeproj/
 ios/RushSD/RushSD/Info.plist
 ios/RushSD/RushSDWidgets/Info.plist
+ios/RushSD/**/*.entitlements
 ios/RushSD/Config/Local.xcconfig

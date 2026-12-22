@@ -49,7 +49,7 @@ Black and white only (light and dark mode), SF Pro, SF Symbols. No animation bey
 | **Large** (Home) | Two columns with 4 arrivals each and the headsign, alerts banner, reserved space at top for the trolley graphic. |
 | **Lock Screen rectangular** | Two compact rows: arrow + label + countdown; walking figure when it's go now. |
 
-- Settings are per widget (long-press > Edit Widget): station, walk time, countdown or arrival time, labels. They move to the app's settings once App Groups are available.
+- Widgets follow the app's settings (station, walk time, countdown or arrival time, labels). Long-press > Edit Widget can pin one widget to another station.
 - Widgets use the set walk time, not location, for now.
 - Later trolleys always show clock times, since "18 min" would go stale between updates.
 - Tinted and clear Home Screens flatten colors, so go-now is a heavy outline there instead of an inverted pill.

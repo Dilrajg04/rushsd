@@ -2,40 +2,25 @@ import AppIntents
 import RushSDKit
 import WidgetKit
 
-/// Long-press > Edit Widget. Free Apple accounts have no App Groups, so each widget
-/// holds its own settings instead of reading the app's.
+/// Long-press > Edit Widget. Everything follows the app's settings; a widget can be pinned
+/// to another station, so riders can keep one per station.
 struct BoardConfigurationIntent: WidgetConfigurationIntent {
     static var title: LocalizedStringResource = "Next Trolleys"
-    static var description = IntentDescription("Choose your station and walk time.")
+    static var description = IntentDescription("Follow the station in the app, or pick one for this widget.")
 
-    @Parameter(title: "Station", default: .centralCampus)
-    var station: StationChoice
+    @Parameter(title: "Station", default: .sameAsApp)
+    var stationChoice: StationChoice
 
-    /// Range matches `RiderSettings.walkRange`; App Intents needs literals here.
-    @Parameter(title: "Walk (min)", default: 5, controlStyle: .stepper, inclusiveRange: (1, 30))
-    var walkMinutes: Int
-
-    @Parameter(title: "Show", default: .countdown)
-    var display: DisplayChoice
-
-    @Parameter(title: "Up label", default: "UTC")
-    var northLabel: String
-
-    @Parameter(title: "Down label", default: "Nobel")
-    var southLabel: String
-
+    /// The app's current settings, with this widget's station if one was picked.
     var settings: RiderSettings {
-        RiderSettings(
-            stationId: station.campusStation.rawValue,
-            northLabel: northLabel,
-            southLabel: southLabel,
-            walkMinutes: walkMinutes,
-            displayMode: display == .clock ? .clock : .countdown
-        )
+        var settings = SettingsStore(defaults: SharedSettings.defaults).load()
+        if let station = stationChoice.campusStation { settings.stationId = station.rawValue }
+        return settings
     }
 }
 
 enum StationChoice: String, AppEnum {
+    case sameAsApp
     case utc
     case executiveDrive
     case ucsdHealth
@@ -45,6 +30,7 @@ enum StationChoice: String, AppEnum {
 
     static var typeDisplayRepresentation: TypeDisplayRepresentation = "Station"
     static var caseDisplayRepresentations: [StationChoice: DisplayRepresentation] = [
+        .sameAsApp: "Same as App",
         .utc: "UTC",
         .executiveDrive: "Executive Drive",
         .ucsdHealth: "UCSD Health La Jolla",
@@ -53,8 +39,10 @@ enum StationChoice: String, AppEnum {
         .nobelDrive: "Nobel Drive",
     ]
 
-    var campusStation: CampusStation {
+    /// nil follows the app.
+    var campusStation: CampusStation? {
         switch self {
+        case .sameAsApp: return nil
         case .utc: return .utc
         case .executiveDrive: return .executiveDrive
         case .ucsdHealth: return .ucsdHealth
@@ -63,15 +51,4 @@ enum StationChoice: String, AppEnum {
         case .nobelDrive: return .nobelDrive
         }
     }
-}
-
-enum DisplayChoice: String, AppEnum {
-    case countdown
-    case clock
-
-    static var typeDisplayRepresentation: TypeDisplayRepresentation = "Display"
-    static var caseDisplayRepresentations: [DisplayChoice: DisplayRepresentation] = [
-        .countdown: "Countdown",
-        .clock: "Arrival time",
-    ]
 }

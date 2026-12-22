@@ -177,7 +177,7 @@ private struct ColumnCard: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
                 ArrivalTime(date: next.arrivalTime, mode: board.mode, alignment: .leading)
-                    .font(.system(size: isLarge ? 34 : 28, weight: .semibold, design: .rounded))
+                    .font(.system(size: 36, weight: .semibold, design: .rounded))
                 if isLarge {
                     Text(next.headsign)
                         .font(.caption.weight(.medium))

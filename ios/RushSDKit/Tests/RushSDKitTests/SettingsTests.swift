@@ -2,6 +2,17 @@ import XCTest
 @testable import RushSDKit
 
 final class SettingsTests: XCTestCase {
+    func testMigrationKeepsOldSettingsButNeverOverwritesSharedOnes() {
+        let old = freshDefaults(), shared = freshDefaults()
+        SettingsStore(defaults: old).save(RiderSettings(stationId: "utc", displayMode: .clock))
+        SharedSettings.migrate(from: old, to: shared)
+        XCTAssertEqual(SettingsStore(defaults: shared).load(), RiderSettings(stationId: "utc", displayMode: .clock))
+
+        SettingsStore(defaults: shared).save(RiderSettings(stationId: "nobel-drive"))
+        SharedSettings.migrate(from: old, to: shared)
+        XCTAssertEqual(SettingsStore(defaults: shared).load().stationId, "nobel-drive")
+    }
+
     func testDefaultsMatchSpec() {
         let s = RiderSettings()
         XCTAssertEqual(s.stationId, "central-campus")
