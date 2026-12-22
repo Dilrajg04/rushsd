@@ -44,10 +44,16 @@ function eventOf(stu: RtStopTimeUpdate): [number | null, number | null] {
   return [null, null];
 }
 
-/** Blue Line trip states keyed by tripId. */
-export function tripStates(feed: RtFeed, data: StaticData): Map<string, TripState> {
+/** Is this trip on the Blue Line? By route when the feed names one, else by known trip id. */
+export function blueLineFilter(data: StaticData): (routeId: string, tripId: string) => boolean {
   const routeIds = new Set(data.routeIds ?? []);
   const knownTrips = data.trips ?? {};
+  return (routeId, tripId) => (routeId ? routeIds.has(routeId) : tripId in knownTrips);
+}
+
+/** Blue Line trip states keyed by tripId. */
+export function tripStates(feed: RtFeed, data: StaticData): Map<string, TripState> {
+  const isBlueLine = blueLineFilter(data);
   const states = new Map<string, TripState>();
 
   for (const entity of feed.entity ?? []) {
@@ -55,8 +61,7 @@ export function tripStates(feed: RtFeed, data: StaticData): Map<string, TripStat
     if (!tu) continue;
     const td = tu.trip ?? {};
     const tripId = td.tripId ?? "";
-    const isBlue = td.routeId ? routeIds.has(td.routeId) : tripId in knownTrips;
-    if (!isBlue || !tripId) continue;
+    if (!tripId || !isBlueLine(td.routeId ?? "", tripId)) continue;
 
     states.set(tripId, {
       tripId,

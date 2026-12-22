@@ -37,6 +37,7 @@
 | Pure functions for parsing (Python and TS) | Testable against saved fixtures without network access. |
 | Schedule fallback | The widget always has something truthful to show, marked `"source": "schedule"`. |
 | `Text(date, style: .timer)` in the widget | Ticks every second without spending the widget refresh budget. |
+| Worker reads only Blue Line trips from the feed (`tripFeed.ts`) | Decoding the whole county feed exceeds the free Worker's 10 ms CPU limit and returns 503s. |
 | One `/v1/station-arrivals` call per refresh | Both directions in one request: the side-by-side widget is one round trip. |
 | Go-now rule only in RushSDKit (`GoNowRule`) | One definition shared by app, widgets and later notifications; tested once. |
 | Walk estimate on device, location never sent | Privacy by construction; the backend never needs to know where a rider is. |
