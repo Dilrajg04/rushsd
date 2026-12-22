@@ -37,10 +37,14 @@ describe("feed source caching", () => {
     expect(load).toHaveBeenCalledTimes(2);
   });
 
-  it("collapses concurrent requests into one upstream fetch", async () => {
-    const { src, load } = setup();
-    await Promise.all([src.get(), src.get(), src.get()]);
-    expect(load).toHaveBeenCalledTimes(1);
+  it("still answers when an earlier request was cancelled mid-fetch", async () => {
+    let calls = 0;
+    // The first client disconnects, so the runtime never settles its fetch.
+    const { src } = setup({ load: () => (calls++ === 0 ? new Promise<Uint8Array>(() => {}) : Promise.resolve(GOOD)) });
+    void src.get();
+    const second = await Promise.race([src.get(), new Promise((done) => setTimeout(() => done("hung"), 500))]);
+    expect(second).not.toBe("hung");
+    expect(second).not.toBeNull();
   });
 
   it("serves the shared cache before the network, and fills it after a fetch", async () => {

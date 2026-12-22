@@ -39,7 +39,6 @@ export function describeError(err: unknown): string {
 
 export function createFeedSource(opts: FeedSourceOptions): FeedSource {
   let memo: { feed: RtFeed; at: number } | null = null;
-  let inflight: Promise<RtFeed | null> | null = null;
   let lastError: string | null = null;
   let failedAt: number | null = null;
 
@@ -71,9 +70,10 @@ export function createFeedSource(opts: FeedSourceOptions): FeedSource {
       const now = opts.clock();
       if (memo && now - memo.at < opts.ttlS) return memo.feed;
       if (failedAt !== null && now - failedAt < opts.ttlS) return fallback(now); // back off
-      // Collapse concurrent refreshes in one isolate into a single upstream call.
-      inflight ??= refresh().finally(() => (inflight = null));
-      return inflight;
+      // Never share this promise between requests. Its I/O belongs to the request that started it:
+      // if that client disconnects, the promise never settles and every waiter fails with it.
+      // A few duplicate fetches when the cache expires are the cheaper problem.
+      return refresh();
     },
   };
 }
