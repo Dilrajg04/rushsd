@@ -7,6 +7,8 @@ final class SettingsTests: XCTestCase {
         XCTAssertEqual(s.stationId, "central-campus")
         XCTAssertEqual(s.label(.north), "UTC")
         XCTAssertEqual(s.label(.south), "Nobel")
+        XCTAssertEqual(RiderSettings(northLabel: "  ", southLabel: "").label(.north), "UTC")
+        XCTAssertEqual(RiderSettings(northLabel: "  ", southLabel: "").label(.south), "Nobel")
         XCTAssertEqual(s.walkMinutes, 5)
         XCTAssertEqual(s.displayMode, .countdown)
         XCTAssertFalse(s.useLocation)

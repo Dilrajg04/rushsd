@@ -45,9 +45,16 @@ Black and white only (light and dark mode), SF Pro, SF Symbols. No animation bey
 | Widget | Content |
 |---|---|
 | **Small** (Home) | Station name (tiny); two rows: arrow + label + large countdown; go-now pill; live dot. No sentence. |
-| **Medium** (Home) | Two columns, one per direction: "Rush to the trolley in" + large countdown, next 1 to 2 times below, headsign. |
-| **Large** (Home) | Two columns with 3 to 4 arrivals each, alerts banner, reserved space at top for the trolley graphic. |
-| **Lock Screen rectangular** | Two compact rows: arrow + label + countdown. |
+| **Medium** (Home) | Two columns, one per direction: "Rush to the trolley in" + large countdown, next 2 clock times below, alert in the header. |
+| **Large** (Home) | Two columns with 4 arrivals each and the headsign, alerts banner, reserved space at top for the trolley graphic. |
+| **Lock Screen rectangular** | Two compact rows: arrow + label + countdown; walking figure when it's go now. |
+
+- Settings are per widget (long-press > Edit Widget): station, walk time, countdown or arrival time, labels. They move to the app's settings once App Groups are available.
+- Widgets use the set walk time, not location, for now.
+- Later trolleys always show clock times, since "18 min" would go stale between updates.
+- Tinted and clear Home Screens flatten colors, so go-now is a heavy outline there instead of an inverted pill.
+- Live estimates older than 20 min show as scheduled. Offline, the widget keeps the last times for that station until they run out, then says it can't load.
+- All widget sizes are free (no monetization for now).
 
 ## App (nice-to-haves for MVP polish)
 - Station picker organized by direction; Central Campus default

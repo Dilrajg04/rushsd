@@ -1,5 +1,6 @@
 import RushSDKit
 import SwiftUI
+import WidgetKit
 
 /// The one screen: two directions side by side, refreshed every 30 s while open.
 struct HomeView: View {
@@ -59,6 +60,10 @@ struct HomeView: View {
         .tint(.primary)
         .sensoryFeedback(.impact(weight: .light), trigger: pulledToRefresh)
         .task(id: scenePhase) { await refreshLoop() }
+        .onChange(of: scenePhase) { _, phase in
+            // Leaving for the Home Screen: have the widgets there fetch fresh times.
+            if phase == .background { WidgetCenter.shared.reloadAllTimelines() }
+        }
         .onChange(of: location.coordinate) { _, coordinate in
             store.updateLocation(coordinate)
         }
