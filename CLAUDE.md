@@ -19,6 +19,7 @@ iOS app + Home/Lock Screen widget showing live UCSD Blue Line trolley arrivals.
 - GTFS service day = noon minus 12h local (America/Los_Angeles); times can exceed 24:00:00.
 - Any change to response shapes updates `docs/API.md` first, then `UPDATE_CONTRACT=1 npm test` in `backend/` to refresh the Swift contract fixtures.
 - Go-now thresholds live only in `GoNowRule` (RushSDKit); widgets and the app never re-implement them.
+- App logic goes in `RushStore` (RushSDKit) with tests; the app target holds only views and platform adapters (location, haptics).
 
 ## Commands
 - Tests: `cd scripts && pytest -q`
@@ -30,3 +31,4 @@ iOS app + Home/Lock Screen widget showing live UCSD Blue Line trolley arrivals.
 - Deploy: `cd backend && npm run deploy`; relay: `cd relay && npx vercel --prod`
 - Diagnose schedule fallback: `curl .../health` and read `feedError`
 - iOS core tests: `cd ios/RushSDKit && swift test`
+- iOS app: `cd ios/RushSD && xcodegen && open RushSD.xcodeproj` (edit `project.yml`, never the generated project). Device signing: `Config/Local.xcconfig` with `DEVELOPMENT_TEAM`

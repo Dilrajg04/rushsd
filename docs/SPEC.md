@@ -2,7 +2,7 @@
 
 **Tagline:** Never miss the trolley.
 **Owner:** Dilraj Singh
-**Status:** M2 done (backend live at `https://rushsd-api.rushsd.workers.dev`); M3 next (RushSDKit)
+**Status:** M2 backend live (`https://rushsd-api.rushsd.workers.dev`, MTS via Vercel relay); M3 RushSDKit done; M4 iPhone app in progress
 
 ## Problem
 UCSD students checking when the next Blue Line trolley arrives have to open a transit app, search for their stop and wait for it to load. At a run to the platform, every few seconds count.
