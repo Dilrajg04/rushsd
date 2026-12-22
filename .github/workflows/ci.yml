@@ -45,3 +45,13 @@ jobs:
         run: npm test
       - name: Bundle (dry run, no deploy)
         run: npx wrangler deploy --dry-run --outdir dist
+
+  ios-core:
+    name: RushSDKit (swift test)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swift version
+        run: swift --version
+      - name: Test
+        run: swift test --package-path ios/RushSDKit

@@ -1,0 +1,25 @@
+{
+  "alerts": [
+    {
+      "id": "a1",
+      "header": "Blue Line delays",
+      "description": "Blue Line delays details",
+      "start": null,
+      "end": null
+    },
+    {
+      "id": "a4",
+      "header": "Central elevator out",
+      "description": "Central elevator out details",
+      "start": 1797436140,
+      "end": null
+    },
+    {
+      "id": "a6",
+      "header": "Retrasos",
+      "description": "Retrasos details",
+      "start": null,
+      "end": null
+    }
+  ]
+}
