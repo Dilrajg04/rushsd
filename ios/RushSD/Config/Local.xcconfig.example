@@ -1,0 +1,2 @@
+// Copy to Local.xcconfig (gitignored) and put your Apple team ID here.
+DEVELOPMENT_TEAM = YOURTEAMID

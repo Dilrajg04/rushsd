@@ -1,0 +1,6 @@
+// Shared build settings for RushSD.
+// For builds on your iPhone, create Config/Local.xcconfig (gitignored) with your team:
+//   DEVELOPMENT_TEAM = ABCDE12345
+// Find the ID in Xcode > Settings > Accounts, or let Xcode fill it in once and copy it here.
+CODE_SIGN_STYLE = Automatic
+#include? "Local.xcconfig"

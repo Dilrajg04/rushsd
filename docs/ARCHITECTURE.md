@@ -53,6 +53,14 @@ A widget cannot run code between refreshes, so `Board.timeline` precomputes entr
 - Within an entry, the countdown ticks on its own via `Text(next.arrivalTime, style: .timer)`.
 - The widget asks for a new timeline after the last entry or ~15 minutes, whichever is first (M5).
 
+## iPhone app (M4)
+- `ios/RushSD/project.yml` is the source of truth; XcodeGen generates the Xcode project (gitignored).
+- State lives in `RushStore` (RushSDKit, `@Observable`, unit-tested): settings, stations, cached arrivals, refresh, errors, location walk estimate.
+- The app target is views plus two platform adapters: `LocationProvider` (CoreLocation, opt-in, when-in-use) and haptics (`sensoryFeedback`).
+- Refresh: every 30 s while the app is in the foreground, plus pull to refresh. The last good response is cached and shown immediately on launch, marked stale after 2 min.
+- The home screen re-renders every second (`TimelineView`) so go-now and too-late transitions happen on time; countdowns use `Text(date, style: .timer)`.
+- No App Group yet: free Apple accounts can't use them. Widgets (M5) will either use their own configuration (App Intents) or an App Group once there's a paid developer account.
+
 ## Repo layout
 ```
 rushsd/

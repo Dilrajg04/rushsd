@@ -55,3 +55,19 @@ jobs:
         run: swift --version
       - name: Test
         run: swift test --package-path ios/RushSDKit
+
+  ios-app:
+    name: iOS app (build)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate --spec ios/RushSD/project.yml
+      - name: Build for simulator
+        shell: bash
+        run: |
+          xcodebuild -project ios/RushSD/RushSD.xcodeproj -scheme RushSD \
+            -destination 'generic/platform=iOS Simulator' \
+            -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO -quiet build
