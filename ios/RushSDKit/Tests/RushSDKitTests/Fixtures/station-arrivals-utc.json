@@ -1,0 +1,35 @@
+{
+  "stationId": "utc",
+  "stationName": "UTC",
+  "generatedAt": 1797436200,
+  "source": "schedule",
+  "feedTimestamp": null,
+  "north": null,
+  "south": {
+    "stopId": "77787",
+    "label": "To Downtown",
+    "arrivals": [
+      {
+        "tripId": "19635578",
+        "arrivalTime": 1797436980,
+        "headsign": "San Ysidro",
+        "direction": 1,
+        "source": "schedule"
+      },
+      {
+        "tripId": "19635579",
+        "arrivalTime": 1797437880,
+        "headsign": "San Ysidro",
+        "direction": 1,
+        "source": "schedule"
+      },
+      {
+        "tripId": "19635595",
+        "arrivalTime": 1797438780,
+        "headsign": "San Ysidro",
+        "direction": 1,
+        "source": "schedule"
+      }
+    ]
+  }
+}

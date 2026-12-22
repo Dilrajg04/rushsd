@@ -1,0 +1,31 @@
+{
+  "stopId": "75071",
+  "stopName": "UC San Diego Central Campus Station",
+  "generatedAt": 1797436200,
+  "source": "live",
+  "feedTimestamp": 1797436190,
+  "arrivals": [
+    {
+      "tripId": "T_WK1",
+      "arrivalTime": 1797437100,
+      "headsign": "San Ysidro",
+      "direction": 0,
+      "source": "schedule"
+    },
+    {
+      "tripId": "T_WK3",
+      "arrivalTime": 1797437400,
+      "headsign": "UTC",
+      "direction": 1,
+      "source": "schedule"
+    },
+    {
+      "tripId": "T_WK2",
+      "arrivalTime": 1797438420,
+      "headsign": "San Ysidro",
+      "direction": 0,
+      "source": "live",
+      "delaySeconds": 120
+    }
+  ]
+}

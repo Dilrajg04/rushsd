@@ -1,0 +1,109 @@
+{
+  "stops": [
+    {
+      "id": "77786",
+      "name": "Executive Drive Station",
+      "lat": 32.87413569,
+      "lon": -117.21404976,
+      "headsigns": [
+        "UTC"
+      ]
+    },
+    {
+      "id": "77785",
+      "name": "Executive Drive Station",
+      "lat": 32.87416804,
+      "lon": -117.21402471,
+      "headsigns": [
+        "12th & Imperial",
+        "San Ysidro"
+      ]
+    },
+    {
+      "id": "77778",
+      "name": "Nobel Drive Station",
+      "lat": 32.86696566,
+      "lon": -117.23038762,
+      "headsigns": [
+        "UTC"
+      ]
+    },
+    {
+      "id": "77776",
+      "name": "Nobel Drive Station",
+      "lat": 32.86686173,
+      "lon": -117.23046202,
+      "headsigns": [
+        "12th & Imperial",
+        "San Ysidro"
+      ]
+    },
+    {
+      "id": "77782",
+      "name": "UCSD Central Campus Station",
+      "lat": 32.87844073,
+      "lon": -117.23177898,
+      "headsigns": [
+        "UTC"
+      ]
+    },
+    {
+      "id": "77781",
+      "name": "UCSD Central Campus Station",
+      "lat": 32.87829122,
+      "lon": -117.23184702,
+      "headsigns": [
+        "12th & Imperial",
+        "San Ysidro"
+      ]
+    },
+    {
+      "id": "77784",
+      "name": "UCSD Health La Jolla Station",
+      "lat": 32.88181636,
+      "lon": -117.22349207,
+      "headsigns": [
+        "UTC"
+      ]
+    },
+    {
+      "id": "77783",
+      "name": "UCSD Health La Jolla Station",
+      "lat": 32.88190183,
+      "lon": -117.22359758,
+      "headsigns": [
+        "12th & Imperial",
+        "San Ysidro"
+      ]
+    },
+    {
+      "id": "77787",
+      "name": "UTC Station",
+      "lat": 32.86920431,
+      "lon": -117.21401071,
+      "headsigns": [
+        "12th & Imperial",
+        "San Ysidro"
+      ]
+    },
+    {
+      "id": "77780",
+      "name": "VA Medical Center Station",
+      "lat": 32.87425324,
+      "lon": -117.22981838,
+      "headsigns": [
+        "UTC"
+      ]
+    },
+    {
+      "id": "77779",
+      "name": "VA Medical Center Station",
+      "lat": 32.87415396,
+      "lon": -117.22992964,
+      "headsigns": [
+        "12th & Imperial",
+        "San Ysidro"
+      ]
+    }
+  ]
+}

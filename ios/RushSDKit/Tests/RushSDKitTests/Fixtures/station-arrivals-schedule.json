@@ -1,0 +1,75 @@
+{
+  "stationId": "central-campus",
+  "stationName": "UCSD Central Campus",
+  "generatedAt": 1797436200,
+  "source": "schedule",
+  "feedTimestamp": null,
+  "north": {
+    "stopId": "77782",
+    "label": "To UTC",
+    "arrivals": [
+      {
+        "tripId": "19635571",
+        "arrivalTime": 1797436260,
+        "headsign": "UTC",
+        "direction": 0,
+        "source": "schedule"
+      },
+      {
+        "tripId": "19635592",
+        "arrivalTime": 1797437160,
+        "headsign": "UTC",
+        "direction": 0,
+        "source": "schedule"
+      },
+      {
+        "tripId": "19635439",
+        "arrivalTime": 1797438060,
+        "headsign": "UTC",
+        "direction": 0,
+        "source": "schedule"
+      },
+      {
+        "tripId": "19635454",
+        "arrivalTime": 1797438960,
+        "headsign": "UTC",
+        "direction": 0,
+        "source": "schedule"
+      }
+    ]
+  },
+  "south": {
+    "stopId": "77781",
+    "label": "To Downtown",
+    "arrivals": [
+      {
+        "tripId": "19635559",
+        "arrivalTime": 1797436440,
+        "headsign": "San Ysidro",
+        "direction": 1,
+        "source": "schedule"
+      },
+      {
+        "tripId": "19635578",
+        "arrivalTime": 1797437340,
+        "headsign": "San Ysidro",
+        "direction": 1,
+        "source": "schedule"
+      },
+      {
+        "tripId": "19635579",
+        "arrivalTime": 1797438240,
+        "headsign": "San Ysidro",
+        "direction": 1,
+        "source": "schedule"
+      },
+      {
+        "tripId": "19635595",
+        "arrivalTime": 1797439140,
+        "headsign": "San Ysidro",
+        "direction": 1,
+        "source": "schedule"
+      }
+    ]
+  }
+}

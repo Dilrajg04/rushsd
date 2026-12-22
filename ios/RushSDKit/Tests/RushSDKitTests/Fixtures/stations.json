@@ -1,0 +1,74 @@
+{
+  "defaultStationId": "central-campus",
+  "stations": [
+    {
+      "id": "utc",
+      "name": "UTC",
+      "north": null,
+      "south": {
+        "stopId": "77787",
+        "label": "To Downtown"
+      }
+    },
+    {
+      "id": "executive-drive",
+      "name": "Executive Drive",
+      "north": {
+        "stopId": "77786",
+        "label": "To UTC"
+      },
+      "south": {
+        "stopId": "77785",
+        "label": "To Downtown"
+      }
+    },
+    {
+      "id": "ucsd-health",
+      "name": "UCSD Health La Jolla",
+      "north": {
+        "stopId": "77784",
+        "label": "To UTC"
+      },
+      "south": {
+        "stopId": "77783",
+        "label": "To Downtown"
+      }
+    },
+    {
+      "id": "central-campus",
+      "name": "UCSD Central Campus",
+      "north": {
+        "stopId": "77782",
+        "label": "To UTC"
+      },
+      "south": {
+        "stopId": "77781",
+        "label": "To Downtown"
+      }
+    },
+    {
+      "id": "va-medical-center",
+      "name": "VA Medical Center",
+      "north": {
+        "stopId": "77780",
+        "label": "To UTC"
+      },
+      "south": {
+        "stopId": "77779",
+        "label": "To Downtown"
+      }
+    },
+    {
+      "id": "nobel-drive",
+      "name": "Nobel Drive",
+      "north": {
+        "stopId": "77778",
+        "label": "To UTC"
+      },
+      "south": {
+        "stopId": "77776",
+        "label": "To Downtown"
+      }
+    }
+  ]
+}

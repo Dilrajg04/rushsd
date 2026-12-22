@@ -8,7 +8,7 @@ iOS app + Home/Lock Screen widget showing live UCSD Blue Line trolley arrivals.
 ## Stack
 - `scripts/`: Python 3.11+, data layer + CLI. Run from `scripts/`: `python -m rushsd ...`
 - `backend/`: Cloudflare Worker, TypeScript (M2). Pure logic in `src/` (time, schedule, realtime, alerts, stations, api); I/O only in `src/index.ts` and `src/feedSource.ts`
-- `ios/`: SwiftUI, WidgetKit, ActivityKit; core logic in the `RushSDKit` Swift package (M3+)
+- `ios/`: SwiftUI, WidgetKit, ActivityKit (M4+). Core logic in the `ios/RushSDKit` Swift package (M3): models, API client, settings, go-now rule, widget timeline, walk estimate. No UIKit/SwiftUI/CoreLocation in RushSDKit.
 
 ## Rules
 - Never call the live MTS feed in tests. Use fixtures in `scripts/tests/fixtures/` or build them in `conftest.py`.
@@ -16,7 +16,8 @@ iOS app + Home/Lock Screen widget showing live UCSD Blue Line trolley arrivals.
 - Never commit API keys. `MTS_API_KEY` lives in `scripts/.env` (gitignored) or as a Worker secret.
 - Parsing and filtering stay in pure functions; I/O stays at the edges.
 - GTFS service day = noon minus 12h local (America/Los_Angeles); times can exceed 24:00:00.
-- Any change to response shapes updates `docs/API.md` first.
+- Any change to response shapes updates `docs/API.md` first, then `UPDATE_CONTRACT=1 npm test` in `backend/` to refresh the Swift contract fixtures.
+- Go-now thresholds live only in `GoNowRule` (RushSDKit); widgets and the app never re-implement them.
 
 ## Commands
 - Tests: `cd scripts && pytest -q`
@@ -26,3 +27,4 @@ iOS app + Home/Lock Screen widget showing live UCSD Blue Line trolley arrivals.
 - Refresh bundled schedule: `cd scripts && python -m rushsd build-static && cd ../backend && npm run sync-static`, then commit `backend/data/ucsd_blue_line.json`
 - Local Worker: `cd backend && npx wrangler dev` (secrets in `backend/.dev.vars`)
 - Deploy: `cd backend && npm run deploy`
+- iOS core tests: `cd ios/RushSDKit && swift test`

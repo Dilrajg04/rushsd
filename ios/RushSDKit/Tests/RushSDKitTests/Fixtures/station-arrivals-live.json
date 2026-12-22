@@ -1,0 +1,63 @@
+{
+  "stationId": "central",
+  "stationName": "Central",
+  "generatedAt": 1797436200,
+  "source": "live",
+  "feedTimestamp": 1797436190,
+  "north": {
+    "stopId": "75071",
+    "label": "To UTC",
+    "arrivals": [
+      {
+        "tripId": "T_WK1",
+        "arrivalTime": 1797437100,
+        "headsign": "San Ysidro",
+        "direction": 0,
+        "source": "schedule"
+      },
+      {
+        "tripId": "T_WK3",
+        "arrivalTime": 1797437400,
+        "headsign": "UTC",
+        "direction": 1,
+        "source": "schedule"
+      },
+      {
+        "tripId": "T_WK2",
+        "arrivalTime": 1797438420,
+        "headsign": "San Ysidro",
+        "direction": 0,
+        "source": "live",
+        "delaySeconds": 120
+      }
+    ]
+  },
+  "south": {
+    "stopId": "75071",
+    "label": "To Downtown",
+    "arrivals": [
+      {
+        "tripId": "T_WK1",
+        "arrivalTime": 1797437100,
+        "headsign": "San Ysidro",
+        "direction": 0,
+        "source": "schedule"
+      },
+      {
+        "tripId": "T_WK3",
+        "arrivalTime": 1797437400,
+        "headsign": "UTC",
+        "direction": 1,
+        "source": "schedule"
+      },
+      {
+        "tripId": "T_WK2",
+        "arrivalTime": 1797438420,
+        "headsign": "San Ysidro",
+        "direction": 0,
+        "source": "live",
+        "delaySeconds": 120
+      }
+    ]
+  }
+}
