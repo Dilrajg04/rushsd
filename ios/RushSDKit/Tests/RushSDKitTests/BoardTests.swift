@@ -77,8 +77,10 @@ final class BoardTests: XCTestCase {
         XCTAssertEqual(dates, dates.sorted())
         XCTAssertEqual(Set(dates).count, dates.count)
         XCTAssertTrue(dates.allSatisfy { $0 >= wed0750 && $0 <= at(3600) })
-        // 07:51 (south 07:54 drops at arrival - 3 min) and 07:59 (north 08:06 turns go-now) are both entries.
-        XCTAssertTrue(dates.contains(at(60)))
+        // 07:51:01 (south 07:54 drops just under 3 min away) and 07:59 (north 08:06 turns go-now) are both entries.
+        XCTAssertTrue(dates.contains(at(61)))
+        XCTAssertEqual(entries.first { $0.date == at(61) }?.south?.next?.arrivalTime, at(19 * 60),
+                       "the row must move on in this entry, not at the next transition")
         XCTAssertTrue(dates.contains(at(9 * 60)))
         for e in entries {
             XCTAssertEqual(e, Board.snapshot(data, settings: settings, walkMinutes: 5, now: e.date))

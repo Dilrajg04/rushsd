@@ -62,12 +62,14 @@ public enum Board {
 
     /// Moments when some row changes: a trolley turns "go now" or becomes uncatchable.
     /// The widget cannot run code between refreshes, so each becomes a timeline entry.
+    /// A trolley is still catchable exactly at `tooLateLead`, so that entry lands one second later;
+    /// on the boundary itself the row would keep the old trolley until the next transition.
     public static func transitionDates(_ data: StationArrivals, rule: GoNowRule,
                                        after now: Date, until end: Date) -> [Date] {
         let arrivals = Direction.allCases.flatMap { data.platform($0)?.arrivals ?? [] }
         let dates = arrivals.flatMap { a in
             [a.arrivalTime.addingTimeInterval(-rule.goNowLead),
-             a.arrivalTime.addingTimeInterval(-rule.tooLateLead)]
+             a.arrivalTime.addingTimeInterval(-rule.tooLateLead + 1)]
         }
         return Array(Set(dates.filter { $0 > now && $0 <= end })).sorted()
     }

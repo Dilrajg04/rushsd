@@ -37,6 +37,7 @@
 | Pure functions for parsing (Python and TS) | Testable against saved fixtures without network access. |
 | Schedule fallback | The widget always has something truthful to show, marked `"source": "schedule"`. |
 | `Text(date, style: .timer)` in the widget | Ticks every second without spending the widget refresh budget. |
+| Worker reads only Blue Line trips from the feed (`tripFeed.ts`) | Decoding the whole county feed exceeds the free Worker's 10 ms CPU limit and returns 503s. |
 | One `/v1/station-arrivals` call per refresh | Both directions in one request: the side-by-side widget is one round trip. |
 | Go-now rule only in RushSDKit (`GoNowRule`) | One definition shared by app, widgets and later notifications; tested once. |
 | Walk estimate on device, location never sent | Privacy by construction; the backend never needs to know where a rider is. |
@@ -48,10 +49,13 @@
 - GTFS-RT gives either an absolute `time` or a `delay`. With only a delay, arrival = scheduled time + delay.
 
 ## Widget timeline
-A widget cannot run code between refreshes, so `Board.timeline` precomputes entries:
-- One entry **now**, then one at every **transition** in the next hour: for each arrival, `arrival - (walk + buffer)` (turns go-now) and `arrival - ceil(walk / 2)` (becomes too late, row moves on).
+A widget cannot run code between refreshes, so `WidgetPlan.make` (RushSDKit) precomputes entries:
+- One entry **now**, then one at every **transition** until the last known arrival (up to 10 per direction): for each arrival, `arrival - (walk + buffer)` (turns go-now) and `arrival - ceil(walk / 2)` plus one second (just too late, row moves on).
 - Within an entry, the countdown ticks on its own via `Text(next.arrivalTime, style: .timer)`.
-- The widget asks for a new timeline after the last entry or ~15 minutes, whichever is first (M5).
+- One more entry when the data turns 20 min old, so live dots become hollow if iOS refreshes late.
+- `WidgetLoader` fetches arrivals and alerts, asks for a refresh after 15 min (5 min after a failure), and falls back to the last response for that station.
+- The app also reloads widgets each time it goes to the background.
+- The `RushSDWidgets` extension holds only views, the WidgetKit provider and the configuration intent.
 
 ## iPhone app (M4)
 - `ios/RushSD/project.yml` is the source of truth; XcodeGen generates the Xcode project (gitignored).
@@ -59,7 +63,7 @@ A widget cannot run code between refreshes, so `Board.timeline` precomputes entr
 - The app target is views plus two platform adapters: `LocationProvider` (CoreLocation, opt-in, when-in-use) and haptics (`sensoryFeedback`).
 - Refresh: every 30 s while the app is in the foreground, plus pull to refresh. The last good response is cached and shown immediately on launch, marked stale after 2 min.
 - The home screen re-renders every second (`TimelineView`) so go-now and too-late transitions happen on time; countdowns use `Text(date, style: .timer)`.
-- No App Group yet: free Apple accounts can't use them. Widgets (M5) will either use their own configuration (App Intents) or an App Group once there's a paid developer account.
+- Settings live in the App Group `group.com.dilrajgrewal.rushsd` (`SharedSettings`; free Apple accounts support it), so widgets read the same `RiderSettings`. The widget's own configuration only overrides the station.
 
 ## Repo layout
 ```

@@ -1,5 +1,5 @@
 # XcodeGen spec. Generate the project with:  cd ios/RushSD && xcodegen
-# RushSD.xcodeproj and RushSD/Info.plist are generated (gitignored); edit this file instead.
+# RushSD.xcodeproj and the Info.plist and .entitlements files are generated (gitignored); edit this file instead.
 name: RushSD
 options:
   bundleIdPrefix: com.dilrajgrewal
@@ -9,6 +9,13 @@ options:
 configFiles:
   Debug: Config/App.xcconfig
   Release: Config/App.xcconfig
+settings:
+  base:
+    # Shared: an extension's version must match its app's.
+    MARKETING_VERSION: "0.5.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    ENABLE_PREVIEWS: YES
 packages:
   RushSDKit:
     path: ../RushSDKit
@@ -20,6 +27,7 @@ targets:
       - path: RushSD
     dependencies:
       - package: RushSDKit
+      - target: RushSDWidgets
     info:
       path: RushSD/Info.plist
       properties:
@@ -32,14 +40,39 @@ targets:
         NSLocationWhenInUseUsageDescription: >-
           RushSD can estimate your walk to the platform so "go now" fires at the right moment.
           Your location is only used on this iPhone and never leaves it.
+    entitlements:
+      path: RushSD/RushSD.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.dilrajgrewal.rushsd]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.dilrajgrewal.rushsd
-        MARKETING_VERSION: "0.4.0"
-        CURRENT_PROJECT_VERSION: "1"
-        SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1"
-        ENABLE_PREVIEWS: YES
+  RushSDWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: RushSDWidgets
+    dependencies:
+      - package: RushSDKit
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+    info:
+      path: RushSDWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: RushSD
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: RushSDWidgets/RushSDWidgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.dilrajgrewal.rushsd]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.dilrajgrewal.rushsd.widgets
+        TARGETED_DEVICE_FAMILY: "1"
 schemes:
   RushSD:
     build:

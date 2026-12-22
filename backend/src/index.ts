@@ -4,7 +4,9 @@
 import staticJson from "../data/ucsd_blue_line.json";
 import { handleRequest, type AppDeps } from "./api";
 import { createFeedSource, type ByteCache } from "./feedSource";
+import { blueLineFilter } from "./realtime";
 import { DEFAULT_STATION_ID, UCSD_STATIONS, resolveStations } from "./stations";
+import { packFeed, readTripUpdates, unpackFeed } from "./tripFeed";
 import type { StaticData } from "./types";
 
 export interface Env {
@@ -60,9 +62,12 @@ function getDeps(env: Env): AppDeps {
 
   const relay = env.RELAY_URL && env.RELAY_TOKEN ? { url: env.RELAY_URL.replace(/\/+$/, ""), token: env.RELAY_TOKEN } : null;
   const viaRelay = (path: string) => () => loadBytes(`${relay!.url}${path}`, {}, { "x-relay-token": relay!.token });
-  const tripLoader = relay
+  const loadTrips = relay
     ? viaRelay("/api/trip-updates")
     : env.MTS_API_KEY ? () => loadBytes(TRIP_UPDATES_URL, { key: env.MTS_API_KEY as string }) : null;
+  // Keep only Blue Line trips, before caching: the full feed costs too much CPU to decode.
+  const isBlueLine = blueLineFilter(data);
+  const tripLoader = loadTrips ? async () => packFeed(readTripUpdates(await loadTrips(), isBlueLine)) : null;
   const alertsLoader = relay
     ? viaRelay("/api/alerts")
     : env.MTS_ALERTS_KEY ? () => loadBytes(ALERTS_URL, { apiKey: env.MTS_ALERTS_KEY as string }) : null;
@@ -74,8 +79,9 @@ function getDeps(env: Env): AppDeps {
     clock,
     tripUpdates: tripLoader
       ? createFeedSource({
-          cacheKey: "https://cache.rushsd.internal/mts/trip-updates",
+          cacheKey: "https://cache.rushsd.internal/mts/trip-updates/blue-line.json",
           load: tripLoader,
+          decode: unpackFeed,
           cache: edgeCache,
           clock,
           ttlS: 30,

@@ -54,8 +54,11 @@ public struct RiderSettings: Codable, Equatable, Sendable {
         min(max(minutes, walkRange.lowerBound), walkRange.upperBound)
     }
 
+    /// The rider's label, or the default when it is blank.
     public func label(_ direction: Direction) -> String {
-        direction == .north ? northLabel : southLabel
+        let label = (direction == .north ? northLabel : southLabel).trimmingCharacters(in: .whitespacesAndNewlines)
+        if !label.isEmpty { return label }
+        return direction == .north ? "UTC" : "Nobel"
     }
 
     /// Walk time to use right now: the location estimate when the rider opted in
