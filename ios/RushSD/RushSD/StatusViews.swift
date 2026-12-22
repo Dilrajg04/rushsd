@@ -10,9 +10,18 @@ struct StatusFooter: View {
             let stale = store.isStale(at: context.date)
             let live = store.arrivals?.source == .live && !stale
             VStack(spacing: 6) {
+                // With a live feed, single trolleys can still be schedule-only, so explain both dots.
                 HStack(spacing: 6) {
-                    LiveDot(isLive: live)
-                    Text(live ? "Live times" : "Scheduled times")
+                    if live {
+                        LiveDot(isLive: true)
+                        Text("Live")
+                        LiveDot(isLive: false)
+                            .padding(.leading, 8)
+                        Text("Scheduled")
+                    } else {
+                        LiveDot(isLive: false)
+                        Text("Scheduled times")
+                    }
                 }
                 if let updated = store.lastUpdated {
                     Text("Updated \(updated, style: .relative) ago")

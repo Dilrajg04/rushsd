@@ -88,8 +88,8 @@ struct DirectionCard: View {
                 .foregroundStyle(.secondary)
         } else if let row, let next = row.next {
             Text(goNow ? "Go now" : (mode == .countdown ? "Rush to the trolley in" : "Next trolley at"))
-                .font(.caption.weight(.medium))
-                .foregroundStyle(.secondary)
+                .font(goNow ? Font.subheadline.weight(.bold) : Font.caption.weight(.medium))
+                .foregroundStyle(goNow ? HierarchicalShapeStyle.primary : HierarchicalShapeStyle.secondary)
             primaryTime(next.arrivalTime)
                 .font(.system(size: 40, weight: .semibold, design: .rounded))
                 .monospacedDigit()

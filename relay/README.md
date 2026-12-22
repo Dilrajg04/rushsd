@@ -9,10 +9,18 @@ MTS feeds through this relay. Two endpoints, both require `x-relay-token`:
 No dependencies, no caching (the Worker caches). Tests: `backend/test/relay.test.ts`.
 
 ## Deploy
+Merging to `main` deploys automatically. The Vercel project's Root Directory must be `relay`
+(Settings > Build and Deployment); otherwise the endpoints return 404 and the Worker falls
+back to schedule times.
+
+- Do not run `vercel --prod` from `relay/`: with that setting it looks for `relay/relay`.
+- Do not run it from the repo root either: it could upload local `.env` files.
+- To redeploy without a change, use Redeploy on the latest `main` deployment in the dashboard.
+
+Environment variables (from `relay/`, then redeploy):
 ```bash
-cd relay
-npx vercel link                                  # first time only
 printf %s "$MTS_API_KEY" | npx vercel env add MTS_API_KEY production
 printf %s "$RELAY_TOKEN" | npx vercel env add RELAY_TOKEN production
-npx vercel --prod
 ```
+
+Check: `/api/trip-updates` without a token returns 401, and the Worker's `/health` says `"source":"live"`.
