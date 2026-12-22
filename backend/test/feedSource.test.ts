@@ -65,6 +65,7 @@ describe("feed source caching", () => {
     expect(errors.length).toBe(2);
     expect(src.lastError()).toBe("503");
     fail = false;
+    tick(30); // past the backoff
     await src.get();
     expect(src.lastError()).toBeNull();
   });
@@ -72,6 +73,21 @@ describe("feed source caching", () => {
   it("returns null (schedule fallback) when the first fetch fails", async () => {
     const { src } = setup({ load: async () => { throw new Error("timeout"); } });
     expect(await src.get()).toBeNull();
+  });
+
+  it("backs off for one TTL after a failure instead of retrying every request", async () => {
+    let fail = true;
+    const { src, load, tick } = setup({ load: async () => { if (fail) throw new Error("timeout"); return GOOD; } });
+    expect(await src.get()).toBeNull();
+    tick(10);
+    expect(await src.get()).toBeNull();
+    tick(10);
+    await src.get();
+    expect(load).toHaveBeenCalledTimes(1);
+    fail = false;
+    tick(10); // 30 s after the failure
+    expect(await src.get()).not.toBeNull();
+    expect(load).toHaveBeenCalledTimes(2);
   });
 
   it("rejects malformed protobuf and never caches it", async () => {

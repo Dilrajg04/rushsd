@@ -7,8 +7,10 @@
   scripts/  build-static  ---> ucsd_blue_line.json   |
             (Python, M1)              |              |
                                       v              v
+                       relay/  Vercel function (holds MTS key)  <---+
+                         ^  MTS rejects Cloudflare's network,     |
+                         |  so the Worker fetches through here    |
                        backend/  Cloudflare Worker (TypeScript, M2)
-                                 - holds the MTS API key (secret)
                                  - parses GTFS-RT, filters to UCSD Blue Line stops
                                  - 30 s cache, schedule fallback when feed is down
                                       |
@@ -30,6 +32,7 @@
 | Decision | Why |
 |---|---|
 | Precompute a small static JSON instead of shipping the GTFS zip | The full schedule is tens of MB; the UCSD Blue Line slice is a few hundred KB, small enough to bundle in the Worker. |
+| Relay on Vercel between the Worker and MTS | MTS returns HTTP 500 to any request from Cloudflare's network (verified Dec 2026: same code is live from a Mac via `wrangler dev`). The relay is token-protected, fixed to two MTS URLs, and does no caching. Drop it if MTS allows Cloudflare. |
 | Backend proxy instead of calling MTS from the phone | Keeps the API key secret, caches for all users (protects MTS rate limits), and converts protobuf to simple JSON. |
 | Pure functions for parsing (Python and TS) | Testable against saved fixtures without network access. |
 | Schedule fallback | The widget always has something truthful to show, marked `"source": "schedule"`. |

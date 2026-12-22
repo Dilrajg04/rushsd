@@ -13,5 +13,5 @@
     "noEmit": true,
     "isolatedModules": true
   },
-  "include": ["src", "test"]
+  "include": ["src", "test", "../relay/lib", "../relay/api"]
 }
