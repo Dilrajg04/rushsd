@@ -25,11 +25,20 @@ export interface FeedSourceOptions {
 
 export interface FeedSource {
   get(): Promise<RtFeed | null>;
+  /** Why the last refresh failed, or null if it succeeded (or none ran yet). */
+  lastError(): string | null;
+}
+
+/** Short, secret-free reason for a failed fetch. */
+export function describeError(err: unknown): string {
+  const raw = err instanceof Error ? (err.name === "TimeoutError" ? "timeout" : err.message) : String(err);
+  return raw.replace(/https?:\/\/\S+/g, "<url>").replace(/(key|apiKey)=[^&\s]+/gi, "$1=<redacted>").slice(0, 120);
 }
 
 export function createFeedSource(opts: FeedSourceOptions): FeedSource {
   let memo: { feed: RtFeed; at: number } | null = null;
   let inflight: Promise<RtFeed | null> | null = null;
+  let lastError: string | null = null;
 
   async function refresh(): Promise<RtFeed | null> {
     const now = opts.clock();
@@ -40,8 +49,10 @@ export function createFeedSource(opts: FeedSourceOptions): FeedSource {
       const feed = decodeFeed(bytes); // validate before caching
       if (!fromCache && opts.cache) await opts.cache.put(opts.cacheKey, bytes, opts.ttlS);
       memo = { feed, at: now };
+      lastError = null;
       return feed;
     } catch (err) {
+      lastError = describeError(err);
       opts.onError?.(err);
       if (memo && now - memo.at <= opts.staleS) return memo.feed;
       return null;
@@ -49,6 +60,7 @@ export function createFeedSource(opts: FeedSourceOptions): FeedSource {
   }
 
   return {
+    lastError: () => lastError,
     async get() {
       if (memo && opts.clock() - memo.at < opts.ttlS) return memo.feed;
       // Collapse concurrent refreshes in one isolate into a single upstream call.

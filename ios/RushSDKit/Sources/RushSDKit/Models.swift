@@ -144,6 +144,8 @@ public struct Health: Codable, Equatable, Sendable {
     public let ok: Bool
     public let source: DataSource
     public let feedAgeSeconds: Int?
+    /// Why the backend's last feed fetch failed; nil when healthy.
+    public let feedError: String?
     public let staticVersion: String?
 }
 

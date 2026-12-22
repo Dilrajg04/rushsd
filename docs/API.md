@@ -112,10 +112,11 @@ Active alerts that affect the Blue Line or a UCSD-area platform.
 
 ## `GET /health`
 ```json
-{ "ok": true, "source": "live", "feedAgeSeconds": 12, "staticVersion": "2026-12-15T08:00:00Z" }
+{ "ok": true, "source": "live", "feedAgeSeconds": 12, "feedError": null, "staticVersion": "2026-12-15T08:00:00Z" }
 ```
 - `source`: what `/v1/arrivals` would use right now.
 - `feedAgeSeconds`: seconds since the feed header timestamp, `null` when the feed is not in use.
+- `feedError`: why the last trip-updates fetch failed (e.g. `"upstream HTTP 500"`, `"timeout"`, `"not configured"`), `null` after a successful fetch. Short, never contains keys or URLs. For diagnosing `source: "schedule"`.
 - `staticVersion`: `generatedAt` of the bundled schedule.
 
 ## Errors

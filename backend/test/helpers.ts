@@ -20,7 +20,10 @@ export const feedBytes = (rel: string) => new Uint8Array(readFileSync(resolve(PA
 export const loadFeed = (rel: string): RtFeed => decodeFeed(feedBytes(rel));
 
 /** A FeedSource that always returns the given feed (or null = feed down). */
-export const fixedSource = (feed: RtFeed | null): FeedSource => ({ get: async () => feed });
+export const fixedSource = (feed: RtFeed | null, error: string | null = feed ? null : "upstream HTTP 500"): FeedSource => ({
+  get: async () => feed,
+  lastError: () => error,
+});
 
 // Synthetic network stop IDs (scripts/tests/conftest.py)
 export const CENTRAL = "75071";

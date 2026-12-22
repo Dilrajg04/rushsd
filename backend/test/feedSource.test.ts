@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createFeedSource, type ByteCache } from "../src/feedSource";
+import { createFeedSource, describeError, type ByteCache } from "../src/feedSource";
 import { feedBytes } from "./helpers";
 
 const GOOD = feedBytes("feeds/live_trip_level_delay.pb");
@@ -63,6 +63,10 @@ describe("feed source caching", () => {
     tick(61); // 121 s after the good fetch
     expect(await src.get()).toBeNull();
     expect(errors.length).toBe(2);
+    expect(src.lastError()).toBe("503");
+    fail = false;
+    await src.get();
+    expect(src.lastError()).toBeNull();
   });
 
   it("returns null (schedule fallback) when the first fetch fails", async () => {
@@ -76,5 +80,19 @@ describe("feed source caching", () => {
     expect(await src.get()).toBeNull();
     expect(cache.store.size).toBe(0);
     expect(errors.length).toBe(1);
+  });
+});
+
+describe("describeError", () => {
+  it("never leaks keys or URLs", () => {
+    const msg = describeError(new Error("fetch failed for https://realtime.sdmts.com/x.pb?key=SECRET123 (key=SECRET123)"));
+    expect(msg).not.toContain("SECRET123");
+    expect(msg).not.toContain("sdmts.com");
+  });
+
+  it("names timeouts plainly", () => {
+    const e = new Error("The operation was aborted due to timeout");
+    e.name = "TimeoutError";
+    expect(describeError(e)).toBe("timeout");
   });
 });

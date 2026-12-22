@@ -15,7 +15,11 @@ export interface Env {
 const TRIP_UPDATES_URL = "https://realtime.sdmts.com/api/api/gtfs_realtime/trip-updates-for-agency/MTS.pb";
 // Published by MTS on its Real Time Data page (http, as listed there).
 const ALERTS_URL = "http://app.mecatran.com/utw/ws/gtfsfeed/alerts/sdmts";
-const FETCH_TIMEOUT_MS = 5000;
+const FETCH_TIMEOUT_MS = 15000; // MTS sends the whole agency feed; matches the Python layer
+const UPSTREAM_HEADERS = {
+  "User-Agent": "RushSD/0.3 (+https://github.com/Dilrajg04/rushsd)",
+  Accept: "application/x-protobuf, application/octet-stream, */*",
+};
 
 const clock = () => Math.floor(Date.now() / 1000);
 
@@ -32,7 +36,7 @@ const edgeCache: ByteCache = {
 async function loadBytes(url: string, params: Record<string, string>): Promise<Uint8Array> {
   const u = new URL(url);
   for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
-  const res = await fetch(u.toString(), { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+  const res = await fetch(u.toString(), { headers: UPSTREAM_HEADERS, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
   if (!res.ok) throw new Error(`upstream HTTP ${res.status}`); // never log the URL: it holds the key
   return new Uint8Array(await res.arrayBuffer());
 }
