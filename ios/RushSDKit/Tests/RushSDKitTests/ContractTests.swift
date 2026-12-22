@@ -54,7 +54,10 @@ final class ContractTests: XCTestCase {
         let alerts = try Fixture.decode(AlertsResponse.self, "alerts.json").alerts
         XCTAssertFalse(alerts.isEmpty)
         XCTAssertTrue(alerts.allSatisfy { !$0.header.isEmpty })
-        XCTAssertEqual(try Fixture.decode(Health.self, "health-schedule.json").feedAgeSeconds, nil)
+        let schedHealth = try Fixture.decode(Health.self, "health-schedule.json")
+        XCTAssertNil(schedHealth.feedAgeSeconds)
+        XCTAssertEqual(schedHealth.feedError, "not configured")
+        XCTAssertNil(try Fixture.decode(Health.self, "health-live.json").feedError)
         XCTAssertEqual(try Fixture.decode(Health.self, "health-live.json").source, .live)
         XCTAssertEqual(try Fixture.decode(APIErrorBody.self, "error-unknown-station.json").error, "unknown_station")
     }

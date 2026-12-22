@@ -122,12 +122,20 @@ describe("GET /v1/alerts", () => {
 
 describe("GET /health", () => {
   it("reports schedule mode without a feed", async () => {
-    expect((await get("/health")).body).toEqual({ ok: true, source: "schedule", feedAgeSeconds: null, staticVersion: data.generatedAt });
+    expect((await get("/health")).body).toEqual({
+      ok: true, source: "schedule", feedAgeSeconds: null, feedError: "not configured", staticVersion: data.generatedAt,
+    });
+  });
+
+  it("reports why the feed is down", async () => {
+    expect((await get("/health", deps({ tripUpdates: fixedSource(null) }))).body).toMatchObject({
+      source: "schedule", feedError: "upstream HTTP 500",
+    });
   });
 
   it("reports feed age in live mode", async () => {
     const feed = loadFeed(caseNamed("live_trip_level_delay").feed!);
-    expect((await get("/health", deps({ tripUpdates: fixedSource(feed) }))).body).toMatchObject({ source: "live", feedAgeSeconds: 10 });
+    expect((await get("/health", deps({ tripUpdates: fixedSource(feed) }))).body).toMatchObject({ source: "live", feedAgeSeconds: 10, feedError: null });
   });
 });
 

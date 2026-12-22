@@ -2,5 +2,6 @@
   "ok": true,
   "source": "live",
   "feedAgeSeconds": 10,
+  "feedError": null,
   "staticVersion": "2026-12-15T08:00:00Z"
 }

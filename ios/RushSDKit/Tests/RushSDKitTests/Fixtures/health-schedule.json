@@ -2,5 +2,6 @@
   "ok": true,
   "source": "schedule",
   "feedAgeSeconds": null,
+  "feedError": "not configured",
   "staticVersion": "2026-12-17T08:28:56Z"
 }

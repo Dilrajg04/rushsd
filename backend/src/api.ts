@@ -110,6 +110,7 @@ async function health(deps: AppDeps): Promise<Response> {
     ok: hasSchedule(deps.data),
     source: feed ? "live" : "schedule",
     feedAgeSeconds: ts ? Math.max(0, deps.clock() - ts) : null,
+    feedError: deps.tripUpdates ? deps.tripUpdates.lastError() : "not configured",
     staticVersion: deps.data.generatedAt ?? null,
   });
 }

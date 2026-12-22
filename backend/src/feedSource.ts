@@ -3,6 +3,8 @@
 //
 // Order: in-memory copy (< ttl) -> shared byte cache (< ttl) -> network.
 // On any failure, reuse the last good copy up to `staleS` old, else return null.
+// After a failure, wait `ttlS` before trying upstream again, so a dead feed costs
+// one slow request per TTL instead of one per user request.
 
 import { decodeFeed } from "./feed";
 import type { RtFeed } from "./types";
@@ -25,11 +27,23 @@ export interface FeedSourceOptions {
 
 export interface FeedSource {
   get(): Promise<RtFeed | null>;
+  /** Why the last refresh failed, or null if it succeeded (or none ran yet). */
+  lastError(): string | null;
+}
+
+/** Short, secret-free reason for a failed fetch. */
+export function describeError(err: unknown): string {
+  const raw = err instanceof Error ? (err.name === "TimeoutError" ? "timeout" : err.message) : String(err);
+  return raw.replace(/https?:\/\/\S+/g, "<url>").replace(/(key|apiKey)=[^&\s]+/gi, "$1=<redacted>").slice(0, 120);
 }
 
 export function createFeedSource(opts: FeedSourceOptions): FeedSource {
   let memo: { feed: RtFeed; at: number } | null = null;
   let inflight: Promise<RtFeed | null> | null = null;
+  let lastError: string | null = null;
+  let failedAt: number | null = null;
+
+  const fallback = (now: number) => (memo && now - memo.at <= opts.staleS ? memo.feed : null);
 
   async function refresh(): Promise<RtFeed | null> {
     const now = opts.clock();
@@ -40,17 +54,23 @@ export function createFeedSource(opts: FeedSourceOptions): FeedSource {
       const feed = decodeFeed(bytes); // validate before caching
       if (!fromCache && opts.cache) await opts.cache.put(opts.cacheKey, bytes, opts.ttlS);
       memo = { feed, at: now };
+      lastError = null;
+      failedAt = null;
       return feed;
     } catch (err) {
+      lastError = describeError(err);
+      failedAt = now;
       opts.onError?.(err);
-      if (memo && now - memo.at <= opts.staleS) return memo.feed;
-      return null;
+      return fallback(now);
     }
   }
 
   return {
+    lastError: () => lastError,
     async get() {
-      if (memo && opts.clock() - memo.at < opts.ttlS) return memo.feed;
+      const now = opts.clock();
+      if (memo && now - memo.at < opts.ttlS) return memo.feed;
+      if (failedAt !== null && now - failedAt < opts.ttlS) return fallback(now); // back off
       // Collapse concurrent refreshes in one isolate into a single upstream call.
       inflight ??= refresh().finally(() => (inflight = null));
       return inflight;
